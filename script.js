@@ -1,5 +1,23 @@
 const qs = (sel) => document.querySelector(sel);
 
+function setupPageLoader() {
+  const loader = qs("#pageLoader");
+  if (!loader) return;
+
+  document.body.classList.add("is-loading");
+
+  const hideLoader = () => {
+    loader.classList.add("is-hidden");
+    document.body.classList.remove("is-loading");
+    window.setTimeout(() => {
+      loader.setAttribute("aria-hidden", "true");
+    }, 420);
+  };
+
+  window.setTimeout(hideLoader, 850);
+  window.addEventListener("load", hideLoader, { once: true });
+}
+
 function clamp(n, min, max) {
   return Math.min(max, Math.max(min, n));
 }
@@ -156,4 +174,5 @@ function setupReadingControls() {
 setupNavMenu();
 setupReadingControls();
 setupActiveSection();
+setupPageLoader();
 
