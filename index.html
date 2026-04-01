@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Salsa & Beer To-Go — Accessible Menu (Demo)</title>
+    <meta
+      name="description"
+      content="Accessible restaurant menu demo with semantic HTML, keyboard navigation, and WCAG-minded contrast."
+    />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header" role="banner">
+      <div class="container header-inner">
+        <div class="brand" aria-label="Restaurant name">
+          <span class="brand-mark" aria-hidden="true">SB</span>
+          <div class="brand-text">
+            <p class="brand-eyebrow">Digital menu</p>
+            <p class="brand-title">Salsa &amp; Beer To-Go</p>
+          </div>
+        </div>
+
+        <nav class="site-nav" aria-label="Menu sections">
+          <button
+            class="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="menu-nav"
+            id="navToggle"
+          >
+            <span class="nav-toggle__label">Sections</span>
+          </button>
+
+          <ul class="nav-list" id="menu-nav">
+            <li><a href="#appetizers">Appetizers</a></li>
+            <li><a href="#tacos">Tacos</a></li>
+            <li><a href="#entrees">Entrées</a></li>
+            <li><a href="#desserts">Desserts</a></li>
+            <li><a href="#drinks">Drinks</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="site-main" tabindex="-1">
+      <div class="container">
+        <h1>Accessible Menu</h1>
+        <p class="lede">
+          Modern ADA/WCAG 2.1 menu experience with semantic content, keyboard-first
+          navigation, and responsive readability at 200% zoom.
+        </p>
+        <ul class="benefits" aria-label="Accessibility business benefits">
+          <li>Avoid legal risk from accessibility complaints</li>
+          <li>Reach more customers across disability types</li>
+          <li>Improve SEO with semantic, indexable menu text</li>
+          <li>Deliver better user experience for everyone</li>
+        </ul>
+
+        <section class="hero" aria-label="Restaurant photo and key info">
+          <img
+            class="hero-img"
+            src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1600&q=80"
+            alt="A warmly lit restaurant table with plates and drinks"
+            loading="lazy"
+          />
+          <div class="hero-card" role="group" aria-label="Hours and contact">
+            <h2 class="sr-only">Visit information</h2>
+            <dl class="info-grid">
+              <div>
+                <dt>Hours</dt>
+                <dd>Daily 11:00 AM – 9:00 PM</dd>
+              </div>
+              <div>
+                <dt>Phone</dt>
+                <dd><a href="tel:+13035551234">(303) 555‑1234</a></dd>
+              </div>
+              <div>
+                <dt>Address</dt>
+                <dd>123 Main St, Denver, CO</dd>
+              </div>
+              <div>
+                <dt>Notes</dt>
+                <dd>No online ordering on this site.</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+
+        <section class="visual-grid" aria-label="Restaurant highlights">
+          <article class="visual-card">
+            <img
+              src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1000&q=80"
+              alt="Dining area with warm lighting and wooden tables"
+              loading="lazy"
+            />
+            <h2>Warm dining atmosphere</h2>
+            <p>Online images are decorative support only. Menu data remains true HTML text.</p>
+          </article>
+          <article class="visual-card">
+            <img
+              src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80"
+              alt="Chef preparing plated food in a commercial kitchen"
+              loading="lazy"
+            />
+            <h2>Fresh food prep</h2>
+            <p>Descriptive alternative text is included for all meaningful images.</p>
+          </article>
+          <article class="visual-card">
+            <img
+              src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=1000&q=80"
+              alt="Colorful Mexican meal with tacos, salsa, and garnishes"
+              loading="lazy"
+            />
+            <h2>Authentic menu style</h2>
+            <p>High-contrast text and scalable spacing improve readability at all sizes.</p>
+          </article>
+        </section>
+
+        <aside class="controls" aria-label="Reading controls">
+          <div class="control-row">
+            <label for="textSize">Text size</label>
+            <input
+              id="textSize"
+              name="textSize"
+              type="range"
+              min="100"
+              max="160"
+              value="100"
+              step="10"
+              aria-describedby="textSizeHelp"
+            />
+            <div class="control-actions">
+              <button type="button" class="btn" id="resetTextSize">Reset</button>
+              <button type="button" class="btn btn--primary" id="toggleTheme">
+                Toggle high-contrast theme
+              </button>
+            </div>
+          </div>
+          <p class="help" id="textSizeHelp">
+            Tip: You can also zoom your browser to 200%. This layout stays readable.
+          </p>
+        </aside>
+
+        <section class="menu" aria-label="Menu">
+          <h2 id="appetizers">Appetizers</h2>
+          <div class="menu-grid" role="list">
+            <article class="menu-item" role="listitem">
+              <div class="menu-item__meta">
+                <h3 class="menu-item__name">Chips &amp; Salsa</h3>
+                <p class="menu-item__desc">House salsa, mild or spicy.</p>
+              </div>
+              <p class="menu-item__price" aria-label="Price 5 dollars 50 cents">$5.50</p>
+            </article>
+            <article class="menu-item" role="listitem">
+              <div class="menu-item__meta">
+                <h3 class="menu-item__name">Queso Dip</h3>
+                <p class="menu-item__desc">Warm cheese dip with pico de gallo.</p>
+              </div>
+              <p class="menu-item__price" aria-label="Price 7 dollars 25 cents">$7.25</p>
+            </article>
+            <article class="menu-item" role="listitem">
+              <div class="menu-item__meta">
+                <h3 class="menu-item__name">Guacamole</h3>
+                <p class="menu-item__desc">Made fresh daily. Cilantro and lime.</p>
+              </div>
+              <p class="menu-item__price" aria-label="Price 8 dollars">$8.00</p>
+            </article>
+          </div>
+
+          <h2 id="tacos">Tacos</h2>
+          <p class="section-note">
+            Choose corn or flour tortillas. Gluten-free option available.
+          </p>
+          <div class="menu-grid" role="list">
+            <article class="menu-item" role="listitem">
+              <div class="menu-item__meta">
+                <h3 class="menu-item__name">Chicken Taco</h3>
+                <p class="menu-item__desc">Grilled chicken, lettuce, pico, crema.</p>
+              </div>
+              <p class="menu-item__price" aria-label="Price 3 dollars 75 cents">$3.75</p>
+            </article>
+            <article class="menu-item" role="listitem">
+              <div class="menu-item__meta">
+                <h3 class="menu-item__name">Carne Asada Taco</h3>
+                <p class="menu-item__desc">Steak, onion, cilantro, salsa verde.</p>
+              </div>
+              <p class="menu-item__price" aria-label="Price 4 dollars 25 cents">$4.25</p>
+            </article>
+            <article class="menu-item" role="listitem">
+              <div class="menu-item__meta">
+                <h3 class="menu-item__name">Veggie Taco</h3>
+                <p class="menu-item__desc">Roasted peppers, onions, black beans.</p>
+              </div>
+              <p class="menu-item__price" aria-label="Price 3 dollars 50 cents">$3.50</p>
+            </article>
+          </div>
+
+          <h2 id="entrees">Entrées</h2>
+          <div class="menu-grid" role="list">
+            <article class="menu-item" role="listitem">
+              <div class="menu-item__meta">
+                <h3 class="menu-item__name">Chicken Fajitas</h3>
+                <p class="menu-item__desc">Served with rice, beans, tortillas.</p>
+              </div>
+              <p class="menu-item__price" aria-label="Price 14 dollars">$14.00</p>
+            </article>
+            <article class="menu-item" role="listitem">
+              <div class="menu-item__meta">
+                <h3 class="menu-item__name">Enchiladas</h3>
+                <p class="menu-item__desc">Two enchiladas, red sauce, queso fresco.</p>
+              </div>
+              <p class="menu-item__price" aria-label="Price 13 dollars 50 cents">$13.50</p>
+            </article>
+            <article class="menu-item" role="listitem">
+              <div class="menu-item__meta">
+                <h3 class="menu-item__name">Burrito Bowl</h3>
+                <p class="menu-item__desc">Rice, beans, protein, salsa, toppings.</p>
+              </div>
+              <p class="menu-item__price" aria-label="Price 12 dollars 25 cents">$12.25</p>
+            </article>
+          </div>
+
+          <h2 id="desserts">Desserts</h2>
+          <div class="menu-grid" role="list">
+            <article class="menu-item" role="listitem">
+              <div class="menu-item__meta">
+                <h3 class="menu-item__name">Churros</h3>
+                <p class="menu-item__desc">Cinnamon sugar, chocolate sauce.</p>
+              </div>
+              <p class="menu-item__price" aria-label="Price 6 dollars">$6.00</p>
+            </article>
+            <article class="menu-item" role="listitem">
+              <div class="menu-item__meta">
+                <h3 class="menu-item__name">Flan</h3>
+                <p class="menu-item__desc">Vanilla custard, caramel.</p>
+              </div>
+              <p class="menu-item__price" aria-label="Price 6 dollars 50 cents">$6.50</p>
+            </article>
+          </div>
+
+          <h2 id="drinks">Drinks</h2>
+          <div class="menu-grid" role="list">
+            <article class="menu-item" role="listitem">
+              <div class="menu-item__meta">
+                <h3 class="menu-item__name">Horchata</h3>
+                <p class="menu-item__desc">Cinnamon rice drink (non-alcoholic).</p>
+              </div>
+              <p class="menu-item__price" aria-label="Price 3 dollars">$3.00</p>
+            </article>
+            <article class="menu-item" role="listitem">
+              <div class="menu-item__meta">
+                <h3 class="menu-item__name">Iced Tea</h3>
+                <p class="menu-item__desc">Fresh brewed. Sweet or unsweet.</p>
+              </div>
+              <p class="menu-item__price" aria-label="Price 2 dollars 75 cents">$2.75</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="compliance-note" aria-labelledby="complianceTitle">
+          <h2 id="complianceTitle">WCAG 2.1 Compliance Status</h2>
+          <p>
+            This demo is built with WCAG 2.1 best practices (semantic headings, keyboard
+            support, visible focus, responsive zoom behavior, alt text, and contrast-aware
+            themes). A production website still requires final manual QA across all pages and
+            real content before claiming full legal ADA compliance.
+          </p>
+          <p class="muted">
+            Recommended final checks: keyboard-only flow, WAVE, axe DevTools, Lighthouse, and
+            screen-reader tests (NVDA and VoiceOver).
+          </p>
+        </section>
+
+        <footer class="site-footer" role="contentinfo">
+          <p>
+            <strong>Accessibility:</strong> No overlay widgets. Semantic HTML, visible focus,
+            keyboard navigation, and readable typography.
+          </p>
+          <p class="muted">
+            Demo content only. Replace items with the restaurant’s real menu text.
+          </p>
+        </footer>
+      </div>
+    </main>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>
+
